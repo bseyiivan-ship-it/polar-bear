@@ -1,0 +1,955 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root { --ink: #242424; --paper: #f4f1eb; --white: #fffdfa; --line: #e6e0d6; --orange: #ea684c; --blue: #c7e2ee; --peach: #f2c3a5; --green: #cfe3ba; --lavender: #dad6e9; --aqua: #b8dce7; --yellow: #efd6a1; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: 'Space Grotesk', Arial, sans-serif; min-height: 100vh; }
+body::before { content: ''; position: fixed; inset: 9px; border: 2px dashed rgba(36,36,36,.28); pointer-events: none; z-index: 10; }
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header { width: 100%; height: 86px; background: var(--paper); border-bottom: 1px solid var(--line); display: flex; align-items: center; }
+
+
+/*
+    THIS IS THE IMPORTANT CENTERING PART.
+
+    The content cannot stick to the left
+    because this wrapper has a maximum width
+    AND margin auto.
+*/
+
+.header-inner { width: min(1240px, calc(100% - 100px)); margin: auto; display: flex; align-items: center; justify-content: space-between; }
+
+
+/* ==========================================
+   LOGO
+========================================== */
+
+.brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; letter-spacing: .2px; font-family: 'DM Mono', monospace; }
+
+.brand-icon { width: 31px; height: 31px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 17px; }
+
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+nav { display: flex; align-items: center; gap: 27px; }
+
+nav a { text-decoration: none; color: var(--ink); font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; transition: color .2s ease; }
+
+nav a:hover { color: var(--orange); }
+
+
+/* ==========================================
+   MOBILE MENU
+========================================== */
+
+.menu-btn {
+    display: none;
+
+    border: none;
+
+    background: transparent;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   MAIN CARD AREA
+
+   This is the most important section.
+
+   It creates the centered layout from
+   the screenshot.
+========================================== */
+
+.cards-container { width: min(1240px, calc(100% - 100px)); margin: 56px auto 100px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 42px; }
+.cards-container::before { content: 'ARCTIC WILDLIFE'; grid-column: 1 / -1; text-align: center; font: 500 18px 'DM Mono', monospace; letter-spacing: .03em; margin: 4px 0 -26px; }
+.cards-container::after { content: 'Meet the polar bear.'; grid-column: 1 / -1; grid-row: 2; text-align: center; font: 600 25px 'DM Mono', monospace; margin-bottom: 10px; }
+
+
+/* ==========================================
+   CARD
+========================================== */
+
+.card { background: var(--white); border-radius: 0; overflow: hidden; border: 1px solid #ebe7df; box-shadow: 0 10px 30px rgba(46,42,35,.05); transition: transform .25s ease, box-shadow .25s ease; }
+
+.card:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(0, 0, 0, .12); }
+
+
+/* ==========================================
+   CARD IMAGE
+========================================== */
+
+.card-image { height: 240px; overflow: hidden; position: relative; }
+
+
+/*
+    These colors intentionally mimic
+    the soft pastel backgrounds in
+    your reference screenshot.
+*/
+
+.image-blue { background: var(--blue); }
+
+.image-peach { background: var(--peach); }
+
+.image-green { background: var(--green); }
+
+.image-lavender { background: var(--lavender); }
+
+.image-aqua { background: var(--aqua); }
+
+.image-yellow { background: var(--yellow); }
+
+
+/* ==========================================
+   SCENES
+========================================== */
+
+.scene {
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   CARD 1
+========================================== */
+
+.polar-bear {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -43%);
+
+    font-size: 125px;
+
+    filter:
+        drop-shadow(
+            0 15px 8px rgba(45, 70, 80, .18)
+        );
+}
+
+.snow {
+    position: absolute;
+
+    background: rgba(255,255,255,.75);
+
+    border-radius: 50%;
+}
+
+.snow-1 {
+    width: 240px;
+    height: 55px;
+
+    left: 50%;
+    bottom: 35px;
+
+    transform: translateX(-50%);
+}
+
+.snow-2 {
+    width: 170px;
+    height: 40px;
+
+    left: 60%;
+    bottom: 22px;
+}
+
+
+/* ==========================================
+   CARD 2
+========================================== */
+
+.sun {
+    position: absolute;
+
+    width: 62px;
+    height: 62px;
+
+    border-radius: 50%;
+
+    background: #f4bd55;
+
+    right: 70px;
+    top: 38px;
+}
+
+.iceberg {
+    position: absolute;
+
+    bottom: 45px;
+
+    background: rgba(255,255,255,.85);
+
+    clip-path:
+        polygon(
+            0 100%,
+            15% 25%,
+            30% 48%,
+            48% 0,
+            66% 50%,
+            82% 25%,
+            100% 100%
+        );
+}
+
+.iceberg-one {
+    width: 220px;
+    height: 130px;
+
+    left: -20px;
+}
+
+.iceberg-two {
+    width: 230px;
+    height: 120px;
+
+    right: -20px;
+}
+
+.swimming {
+    position: absolute;
+
+    left: 50%;
+    top: 47%;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(5deg);
+
+    font-size: 105px;
+}
+
+.water-line {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 60px;
+
+    background: rgba(76,157,181,.3);
+}
+
+
+/* ==========================================
+   CARD 3
+========================================== */
+
+.cloud {
+    position: absolute;
+
+    width: 90px;
+    height: 25px;
+
+    background: rgba(255,255,255,.65);
+
+    border-radius: 50px;
+}
+
+.cloud-one {
+    top: 55px;
+    left: 50px;
+}
+
+.cloud-two {
+    top: 95px;
+    right: 60px;
+}
+
+.ice-platform {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100px;
+
+    background: #edf7f8;
+
+    clip-path:
+        polygon(
+            0 50%,
+            18% 25%,
+            34% 43%,
+            50% 15%,
+            68% 40%,
+            82% 20%,
+            100% 48%,
+            100% 100%,
+            0 100%
+        );
+}
+
+.mother {
+    position: absolute;
+
+    bottom: 35px;
+    left: 40%;
+
+    font-size: 105px;
+
+    z-index: 3;
+}
+
+.cub {
+    position: absolute;
+
+    bottom: 28px;
+    left: 58%;
+
+    font-size: 52px;
+
+    z-index: 4;
+}
+
+
+/* ==========================================
+   CARD 4
+========================================== */
+
+.adaptation-scene {
+    background:
+        linear-gradient(
+            180deg,
+            #b7c8df 0%,
+            #d8e3eb 70%,
+            #f3f9fa 100%
+        );
+}
+
+.moon {
+    position: absolute;
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+
+    background: #f6e9bb;
+
+    right: 70px;
+    top: 35px;
+}
+
+.aurora {
+    position: absolute;
+
+    width: 280px;
+    height: 80px;
+
+    top: 55px;
+    left: 50%;
+
+    transform:
+        translateX(-50%)
+        rotate(-8deg);
+
+    border-radius: 50%;
+
+    background: rgba(166,205,190,.4);
+
+    filter: blur(12px);
+}
+
+.ice-floor {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 90px;
+
+    background: white;
+
+    clip-path:
+        polygon(
+            0 35%,
+            20% 15%,
+            35% 40%,
+            53% 15%,
+            70% 40%,
+            85% 20%,
+            100% 40%,
+            100% 100%,
+            0 100%
+        );
+}
+
+.walking-bear {
+    position: absolute;
+
+    left: 45%;
+    bottom: 27px;
+
+    font-size: 100px;
+
+    z-index: 5;
+}
+
+
+/* ==========================================
+   CARD 5
+========================================== */
+
+.ocean-scene {
+    background:
+        linear-gradient(
+            #a3d5e4,
+            #6db4ca
+        );
+}
+
+.big-ice {
+    position: absolute;
+
+    width: 170px;
+    height: 120px;
+
+    top: 40px;
+    left: 45px;
+
+    background: #f4fbfb;
+
+    clip-path:
+        polygon(
+            0 100%,
+            12% 45%,
+            28% 5%,
+            45% 52%,
+            63% 20%,
+            82% 48%,
+            100% 100%
+        );
+}
+
+.ocean-bear {
+    position: absolute;
+
+    right: 70px;
+    top: 100px;
+
+    font-size: 85px;
+
+    transform: rotate(8deg);
+}
+
+.wave {
+    position: absolute;
+
+    left: -10%;
+
+    width: 120%;
+
+    height: 45px;
+
+    border-top:
+        4px solid rgba(255,255,255,.5);
+
+    border-radius: 50%;
+}
+
+.wave-one {
+    bottom: 55px;
+}
+
+.wave-two {
+    bottom: 20px;
+}
+
+
+/* ==========================================
+   CARD 6
+========================================== */
+
+.conservation-scene {
+    background:
+        linear-gradient(
+            #efd4a2,
+            #d6e6e8
+        );
+}
+
+.sunset {
+    position: absolute;
+
+    width: 70px;
+    height: 70px;
+
+    border-radius: 50%;
+
+    background: #f2b35d;
+
+    right: 70px;
+    top: 38px;
+}
+
+.mountain {
+    position: absolute;
+
+    bottom: 50px;
+
+    width: 0;
+    height: 0;
+
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+
+    border-bottom: 160px solid rgba(93,120,130,.4);
+}
+
+.mountain-a {
+    left: -80px;
+}
+
+.mountain-b {
+    right: -100px;
+
+    border-bottom-color:
+        rgba(75,105,115,.35);
+}
+
+.conservation-bear {
+    position: absolute;
+
+    left: 43%;
+    bottom: 28px;
+
+    font-size: 100px;
+
+    z-index: 5;
+}
+
+.heart {
+    position: absolute;
+
+    right: 50px;
+    bottom: 55px;
+
+    color: #d36d68;
+
+    font-size: 43px;
+
+    z-index: 7;
+}
+
+
+/* ==========================================
+   CARD BODY
+========================================== */
+
+.card-body {
+    padding:
+        43px
+        35px
+        28px;
+
+    min-height: 365px;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+/* ==========================================
+   CATEGORY
+========================================== */
+
+.category {
+    color: #e2572b;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    letter-spacing: .3px;
+}
+
+
+/* ==========================================
+   TITLE
+========================================== */
+
+.card-body h2 {
+    margin-top: 27px;
+
+    font-size: 27px;
+
+    line-height: 1.2;
+
+    letter-spacing: -.7px;
+}
+
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.card-body p {
+    margin-top: 18px;
+
+    font-size: 15px;
+
+    line-height: 1.65;
+
+    color: #252321;
+}
+
+
+/* ==========================================
+   DETAILS
+========================================== */
+
+.details {
+    margin-top: auto;
+
+    padding-top: 24px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    color: #77736e;
+
+    font-size: 13px;
+}
+
+.highlight {
+    color: #d99d12;
+}
+
+
+/* ==========================================
+   BUTTON
+========================================== */
+
+.card-button {
+    width: 100%;
+
+    height: 62px;
+
+    margin-top: 27px;
+
+    background: white;
+
+    border:
+        2px solid #e2572b;
+
+    border-radius: 12px;
+
+    color: #e2572b;
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+    transition: .2s ease;
+}
+
+.card-button:hover {
+    background: #e2572b;
+
+    color: white;
+}
+
+
+/* ==========================================
+   MODAL
+========================================== */
+
+.modal {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(25,35,40,.45);
+
+    backdrop-filter: blur(5px);
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    z-index: 500;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    width: min(450px, 100%);
+
+    background: white;
+
+    border-radius: 22px;
+
+    padding: 35px;
+
+    position: relative;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.2);
+}
+
+.close {
+    position: absolute;
+
+    right: 15px;
+    top: 15px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #f1f5f6;
+
+    font-size: 23px;
+
+    cursor: pointer;
+}
+
+.modal-icon {
+    width: 62px;
+    height: 62px;
+
+    background: #dcecf1;
+
+    border-radius: 16px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 32px;
+
+    margin-bottom: 20px;
+}
+
+.modal-box h2 {
+    margin-top: 12px;
+
+    font-size: 28px;
+}
+
+.modal-box p {
+    margin-top: 13px;
+
+    color: #77736e;
+
+    line-height: 1.7;
+
+    font-size: 14px;
+}
+
+.modal-button {
+    width: 100%;
+
+    height: 52px;
+
+    margin-top: 25px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #e2572b;
+
+    color: white;
+
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .cards-container {
+        grid-template-columns: repeat(2, 1fr);
+
+        width: calc(100% - 100px);
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .header {
+        height: 80px;
+    }
+
+    .header-inner {
+        width: calc(100% - 32px);
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    nav {
+        display: none;
+
+        position: absolute;
+
+        top: 80px;
+        left: 0;
+
+        width: 100%;
+
+        background: white;
+
+        flex-direction: column;
+
+        gap: 0;
+
+        padding: 10px 25px;
+
+        box-shadow:
+            0 8px 20px rgba(0,0,0,.08);
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        padding: 15px 0;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .cards-container {
+        width: calc(100% - 30px);
+
+        grid-template-columns: 1fr;
+
+        gap: 28px;
+
+        margin-top: 20px;
+    }
+
+    .card-image {
+        height: 275px;
+    }
+
+    .card-body {
+        padding: 35px 25px 25px;
+
+        min-height: 350px;
+    }
+
+    .card-body h2 {
+        font-size: 25px;
+    }
+
+}
+
+
+/* ==========================================
+   VERY SMALL SCREEN
+========================================== */
+
+@media (max-width: 420px) {
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .card-image {
+        height: 250px;
+    }
+
+    .card-body h2 {
+        font-size: 23px;
+    }
+
+}
+
+/* Arctic reference theme */
+body { background: #222222; color: #f7f5ef; }
+body::before { border-color: rgba(247,245,239,.88); }
+.menu-btn { color: #f7f5ef; }
+.header { background: #222222; border-bottom-color: rgba(247,245,239,.28); }
+.brand, nav a, .card-body h2, .card-body p { color: #f7f5ef; }
+.brand-icon { background: #d9d6e9; }
+nav a:hover { color: #f0bf51; }
+.cards-container { margin-top: 47px; margin-bottom: 86px; }
+.cards-container::before, .cards-container::after { color: #f7f5ef; }
+.card { background: #292929; border: 1px solid rgba(247,245,239,.85); box-shadow: none; }
+.card:hover { box-shadow: 0 12px 28px rgba(0,0,0,.28); }
+.card-image { border-bottom: 1px solid rgba(247,245,239,.85); }
+.card-body { min-height: 282px; padding: 23px 18px 18px; }
+.card-body h2 { margin-top: 13px; font-family: 'DM Mono', monospace; font-size: 20px; }
+.card-body p { margin-top: 10px; font-family: 'DM Mono', monospace; font-size: 13px; line-height: 1.55; color: #f7f5ef; }
+.category { color: #f7f5ef; font-family: 'DM Mono', monospace; font-size: 13px; }
+.details { margin-top: auto; color: #f7f5ef; font-family: 'DM Mono', monospace; font-size: 12px; }
+.highlight { color: #f7f5ef; }
+.card-button { width: auto; align-self: flex-start; margin-top: 11px; padding: 0; border: 0; background: transparent; color: #f7f5ef; font-family: 'DM Mono', monospace; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+.card-button:hover { color: #f0bf51; }
+.modal-box { border: 1px solid #f7f5ef; border-radius: 0; background: #292929; color: #f7f5ef; }
+.modal-box p { color: #f7f5ef; }
+.modal-icon { background: var(--blue); border-radius: 0; }
+.close { border-radius: 0; background: transparent; color: #f7f5ef; }
+.modal-button { border-radius: 0; background: #f7f5ef; color: #222; }
+
+@media (min-width: 701px) {
+    .cards-container .card:nth-of-type(n + 4) { margin-top: 16px; }
+    .cards-container .card:nth-of-type(n + 4) .card-image { height: 120px; }
+    .cards-container .card:nth-of-type(n + 4) .card-body { min-height: 145px; }
+}
+
+@media (max-width: 700px) {
+    body::before { inset: 9px; }
+    .header-inner, .cards-container { width: calc(100% - 48px); }
+    .header { height: 74px; }
+    nav { background: #222222; border: 1px solid rgba(247,245,239,.85); }
+    nav a { color: #f7f5ef; }
+    .cards-container { margin-top: 43px; gap: 28px; }
+    .cards-container::before { margin-bottom: -12px; }
+    .cards-container::after { margin-top: -3px; }
+    .card-image, .cards-container .card:nth-of-type(n + 4) .card-image { height: 220px; }
+    .cards-container .card:nth-of-type(n + 4) .card-body { min-height: 282px; }
+}
